@@ -1,0 +1,26 @@
+# Field names that should never reach a client that does not strictly need them.
+# Used by test_data_exposure.py and as a Burp "Search" / Logger++ filter list.
+# Credentials and secrets
+password
+password_hash
+mfa_secret
+password_reset_token
+api_key
+token_secret
+# Payment
+card_number
+cvv
+# Personal / health data (PII / PHI)
+email
+dob
+phone
+home_address
+weight_kg
+resting_hr
+gps_start
+# Internal / authorisation state
+is_admin
+role
+internal_notes
+last_login_ip
+subscription_tier

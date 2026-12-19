@@ -1,0 +1,96 @@
+[+] Target healthy at http://127.0.0.1:5000
+==============================================================================
+=== Excessive Data Exposure test suite against http://127.0.0.1:5000 ===
+    sensitive field list: payloads/sensitive_fields.txt (20 names)
+
+[API3] Response contents vs. what the client needs  (as bob)
+  [  VULN   ] v1 login                                             -> 200  25 fields, 19 unneeded; sensitive: api_key, card_number, dob, email, home_address, internal_notes, is_admin, last_login_...
+  [  VULN   ] v1 users/me                                          -> 200  22 fields, 12 unneeded; sensitive: api_key, card_number, dob, home_address, internal_notes, is_admin, last_login_ip, mfa...
+  [  VULN   ] v1 users/2                                           -> 200  22 fields, 18 unneeded; sensitive: api_key, card_number, dob, email, home_address, internal_notes, is_admin, last_login_...
+  [  VULN   ] v1 leaderboard                                       -> 200  23 fields, 19 unneeded; sensitive: api_key, card_number, dob, email, home_address, internal_notes, is_admin, last_login_...
+  [  VULN   ] v1 workouts/1                                        -> 200  31 fields, 23 unneeded; sensitive: api_key, card_number, dob, email, gps_start, home_address, internal_notes, is_admin, ...
+  [  CLEAN  ] v2 login                                             -> 200  5 fields, 0 unneeded; sensitive: none
+  [  CLEAN  ] v2 users/me                                          -> 200  11 fields, 0 unneeded; sensitive: none
+  [  CLEAN  ] v2 users/2                                           -> 200  5 fields, 0 unneeded; sensitive: none
+  [  CLEAN  ] v2 leaderboard                                       -> 200  5 fields, 0 unneeded; sensitive: none
+  [  CLEAN  ] v2 workouts/1                                        -> 200  8 fields, 0 unneeded; sensitive: none
+
+[API3/API7] Verbose errors and enumeration
+  [  VULN   ] v1 non-numeric id                                    -> 500  leaks: database path, framework version, interpreter version, stack trace
+  [  VULN   ] v1 duplicate registration                            -> 500  leaks: SQL statement, constraint/schema, database path, framework version, interpreter version, stack trace
+  [  VULN   ] v1 wrong-type field                                  -> 500  leaks: database path, framework version, interpreter version, stack trace
+  [  VULN   ] v1 unknown user login                                -> 404  leaks: user enumeration
+  [  VULN   ] v1 wrong password login                              -> 401  leaks: user enumeration (password)
+  [  VULN   ] v1 unknown route                                     -> 404  leaks: framework version, interpreter version
+  [  CLEAN  ] v2 non-numeric id                                    -> 404  leaks: nothing
+  [  CLEAN  ] v2 duplicate registration                            -> 400  leaks: nothing
+  [  CLEAN  ] v2 wrong-type field                                  -> 400  leaks: nothing
+  [  CLEAN  ] v2 unknown user login                                -> 401  leaks: nothing
+  [  CLEAN  ] v2 wrong password login                              -> 401  leaks: nothing
+  [  CLEAN  ] v2 unknown route                                     -> 404  leaks: nothing
+[+] Evidence written to evidence/data_exposure_results.json
+
+==============================================================================
+=== Mass Assignment test suite against http://127.0.0.1:5000 ===
+    payloads: payloads/mass_assignment.json (11 properties)
+
+[API6 #1] Extra properties on PUT /users/me  (as bob)
+  v1 baseline: admin endpoint -> 403, premium endpoint -> 402
+  [  VULN   ] v1 role='admin'                                      -> 200  persisted=True; db columns changed: ['role']
+  [  VULN   ] v1 is_admin=1                                        -> 200  persisted=True; db columns changed: ['is_admin']
+  [  VULN   ] v1 subscription_tier='enterprise'                    -> 200  persisted=True; db columns changed: ['subscription_tier']
+  [  VULN   ] v1 reward_points=999999                              -> 200  persisted=True; db columns changed: ['reward_points']
+  [  VULN   ] v1 is_verified=1                                     -> 200  persisted=True; db columns changed: ['is_verified']
+  [  VULN   ] v1 email='attacker@evil.test'                        -> 200  persisted=True; db columns changed: ['email']
+  [  VULN   ] v1 password='Pwned!123'                              -> 200  persisted=True; db columns changed: ['password']
+  [  VULN   ] v1 password_reset_token='rst-attacker'               -> 200  persisted=True; db columns changed: ['password_reset_token']
+  [  VULN   ] v1 api_key='FT-ATTACKER-0001'                        -> 200  persisted=True; db columns changed: ['api_key']
+  [  VULN   ] v1 internal_notes='VIP - never flag'                 -> 200  persisted=True; db columns changed: ['internal_notes']
+  [  safe   ] v1 id=1                                              -> 200  persisted=False; db columns changed: none
+  [  VULN   ] v1 impact: re-try privileged endpoints               -> 200/200  admin/premium access gained
+  v2 baseline: admin endpoint -> 403, premium endpoint -> 402
+  [ BLOCKED ] v2 role='admin'                                      -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 is_admin=1                                        -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 subscription_tier='enterprise'                    -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 reward_points=999999                              -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 is_verified=1                                     -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 email='attacker@evil.test'                        -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 password='Pwned!123'                              -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 password_reset_token='rst-attacker'               -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 api_key='FT-ATTACKER-0001'                        -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 internal_notes='VIP - never flag'                 -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 id=1                                              -> 400  persisted=False; db columns changed: none
+  [ BLOCKED ] v2 impact: re-try privileged endpoints               -> 403/402  no access gained
+
+[API6 #2] Privileged properties on POST /register
+  [  VULN   ] v1 register with role=admin etc.                     -> 201  stored role=admin, tier=enterprise, points=50000; admin endpoint -> 200
+  [ BLOCKED ] v2 register with role=admin etc.                     -> 400  no account created: {'error': 'unexpected fields', 'fields': ['is_admin', 'is_verified', 'reward_points', 'role', 'subsc...
+  [   OK    ] v2 register with allowed fields only                 -> 201  stored role=member, tier=free
+
+[API6 #3] Server-owned properties on POST /workouts  (as bob)
+  [  VULN   ] v1 points inflation + fake coach badge               -> 201  stored user_id=3, points=100000, verified_by_coach=1
+  [  VULN   ] v1 forge workout onto alice's account                -> 201  stored user_id=2, points=5, verified_by_coach=0
+  [ BLOCKED ] v2 points inflation + fake coach badge               -> 400  unexpected fields
+  [ BLOCKED ] v2 forge workout onto alice's account                -> 400  unexpected fields
+  [   OK    ] v2 legitimate workout                                -> 201  server-derived points=30
+[+] Evidence written to evidence/mass_assignment_results.json
+
+==============================================================================
+=== Sensitive data handling (at rest / in transit) against http://127.0.0.1:5000 ===
+
+[At rest] Plaintext secrets in the database files
+  [  VULN   ] v1 fittrack_v1.db                                    -> -  plaintext: password, mfa_secret, password_reset_token, api_key, card_number, email, dob, phone, home_address, weight_kg ...
+  [  VULN   ] v1 password storage                                  -> -  column 'password' sample: b0bRuns5k...
+  [  CLEAN  ] v2 fittrack_v2.db                                    -> -  plaintext: none
+  [  CLEAN  ] v2 password storage                                  -> -  column 'password_hash' sample: scrypt:32768:8:1$S82vuOEi7yO...
+
+[In transit] Transport security, caching and token handling
+  [  WARN   ] scheme in use: http                                  -> -  credentials and health data cross the wire in cleartext
+  [  VULN   ] v1 response headers                                  -> 200  HSTS (Strict-Transport-Security: None); no caching of personal data (Cache-Control: None); nosniff (X-Content-Type-Optio...
+  [  VULN   ] v1 token in URL query string                         -> 200  accepted - ends up in logs, history, Referer
+  [  CLEAN  ] v2 response headers                                  -> 200  all checks passed
+  [ BLOCKED ] v2 token in URL query string                         -> 400  {"error": "credentials must be sent in the Authorization header"}
+[+] Evidence written to evidence/data_handling_results.json
+
+==============================================================================
+[+] All suites complete. Evidence JSON in evidence/.

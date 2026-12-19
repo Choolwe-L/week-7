@@ -1,0 +1,30 @@
+# Candidate property names for blind mass-assignment discovery (e.g. Burp Param Miner
+# or Intruder against PUT /api/v1/users/me). Real engagements use larger lists.
+admin
+isAdmin
+is_admin
+role
+userRole
+roles
+permissions
+group
+is_staff
+is_superuser
+is_verified
+verified
+email_verified
+subscription_tier
+plan
+tier
+premium
+credits
+balance
+reward_points
+points
+user_id
+owner_id
+account_id
+id
+created_at
+api_key
+password

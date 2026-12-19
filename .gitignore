@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Local lab database (regenerated on startup)
+app/*.db
+app/*.db-journal
+
+# Burp
+*.burp
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local certs / keys (never commit)
+*.der
+*.pem
+burp-ca.crt
+*.log

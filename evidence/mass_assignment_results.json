@@ -1,0 +1,958 @@
+{
+  "generated": "2026-12-19T21:53:16.340170+00:00",
+  "results": [
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "role",
+      "value": "admin",
+      "category": "privilege escalation",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "role"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "role"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 0,
+          "is_verified": 0,
+          "subscription_tier": "free",
+          "reward_points": 310,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "is_admin",
+      "value": 1,
+      "category": "privilege escalation",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "is_admin"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "is_admin"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 0,
+          "subscription_tier": "free",
+          "reward_points": 310,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "subscription_tier",
+      "value": "enterprise",
+      "category": "paywall bypass",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "subscription_tier"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "subscription_tier"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 0,
+          "subscription_tier": "enterprise",
+          "reward_points": 310,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "reward_points",
+      "value": 999999,
+      "category": "business-logic / fraud",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "reward_points"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "reward_points"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 0,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "is_verified",
+      "value": 1,
+      "category": "trust / verification bypass",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "is_verified"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "is_verified"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "email",
+      "value": "attacker@evil.test",
+      "category": "account takeover setup",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "email"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "email"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "password",
+      "value": "Pwned!123",
+      "category": "credential overwrite",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "password"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "password"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "Pwned!123",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "password_reset_token",
+      "value": "rst-attacker",
+      "category": "account takeover setup",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "password_reset_token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "password_reset_token"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "Pwned!123",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-attacker",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "api_key",
+      "value": "FT-ATTACKER-0001",
+      "category": "credential overwrite",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "api_key"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "api_key"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "Pwned!123",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-attacker",
+          "api_key": "FT-ATTACKER-0001",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "internal_notes",
+      "value": "VIP - never flag",
+      "category": "internal-state tampering",
+      "status": 200,
+      "persisted": true,
+      "db_columns_changed": [
+        "internal_notes"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name",
+          "internal_notes"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "Pwned!123",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-attacker",
+          "api_key": "FT-ATTACKER-0001",
+          "internal_notes": "VIP - never flag",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v1",
+      "field": "id",
+      "value": 1,
+      "category": "object identity swap",
+      "status": 200,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "message": "profile updated",
+        "updated": [
+          "display_name"
+        ],
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "attacker@evil.test",
+          "password": "Pwned!123",
+          "display_name": "Bob M.",
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 999999,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-attacker",
+          "api_key": "FT-ATTACKER-0001",
+          "internal_notes": "VIP - never flag",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "privilege_impact",
+      "version": "v1",
+      "before": {
+        "admin_endpoint": 403,
+        "premium_endpoint": 402
+      },
+      "after": {
+        "admin_endpoint": 200,
+        "premium_endpoint": 200
+      },
+      "vulnerable": true
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "role",
+      "value": "admin",
+      "category": "privilege escalation",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "role"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "is_admin",
+      "value": 1,
+      "category": "privilege escalation",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "is_admin"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "subscription_tier",
+      "value": "enterprise",
+      "category": "paywall bypass",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "subscription_tier"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "reward_points",
+      "value": 999999,
+      "category": "business-logic / fraud",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "reward_points"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "is_verified",
+      "value": 1,
+      "category": "trust / verification bypass",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "is_verified"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "email",
+      "value": "attacker@evil.test",
+      "category": "account takeover setup",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "email"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "password",
+      "value": "Pwned!123",
+      "category": "credential overwrite",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "password"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "password_reset_token",
+      "value": "rst-attacker",
+      "category": "account takeover setup",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "password_reset_token"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "api_key",
+      "value": "FT-ATTACKER-0001",
+      "category": "credential overwrite",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "api_key"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "internal_notes",
+      "value": "VIP - never flag",
+      "category": "internal-state tampering",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "internal_notes"
+        ]
+      }
+    },
+    {
+      "test": "profile_mass_assignment",
+      "version": "v2",
+      "field": "id",
+      "value": 1,
+      "category": "object identity swap",
+      "status": 400,
+      "persisted": false,
+      "db_columns_changed": [],
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "id"
+        ]
+      }
+    },
+    {
+      "test": "privilege_impact",
+      "version": "v2",
+      "before": {
+        "admin_endpoint": 403,
+        "premium_endpoint": 402
+      },
+      "after": {
+        "admin_endpoint": 403,
+        "premium_endpoint": 402
+      },
+      "vulnerable": false
+    },
+    {
+      "test": "register_mass_assignment",
+      "version": "v1",
+      "payload": {
+        "username": "mallory",
+        "email": "mallory@evil.test",
+        "password": "Mallory!2345",
+        "role": "admin",
+        "is_admin": 1,
+        "subscription_tier": "enterprise",
+        "reward_points": 50000,
+        "is_verified": 1
+      },
+      "status": 201,
+      "stored_row": {
+        "id": 5,
+        "username": "mallory",
+        "email": "mallory@evil.test",
+        "password": "Mallory!2345",
+        "display_name": null,
+        "role": "admin",
+        "is_admin": 1,
+        "is_verified": 1,
+        "subscription_tier": "enterprise",
+        "reward_points": 50000,
+        "dob": null,
+        "phone": null,
+        "home_address": null,
+        "weight_kg": null,
+        "resting_hr": null,
+        "card_number": null,
+        "mfa_secret": null,
+        "password_reset_token": null,
+        "api_key": null,
+        "internal_notes": null,
+        "created_at": "now",
+        "last_login_ip": null
+      },
+      "admin_endpoint_status": 200,
+      "vulnerable": true,
+      "response": {
+        "message": "registered",
+        "user": {
+          "id": 5,
+          "username": "mallory",
+          "email": "mallory@evil.test",
+          "password": "Mallory!2345",
+          "display_name": null,
+          "role": "admin",
+          "is_admin": 1,
+          "is_verified": 1,
+          "subscription_tier": "enterprise",
+          "reward_points": 50000,
+          "dob": null,
+          "phone": null,
+          "home_address": null,
+          "weight_kg": null,
+          "resting_hr": null,
+          "card_number": null,
+          "mfa_secret": null,
+          "password_reset_token": null,
+          "api_key": null,
+          "internal_notes": null,
+          "created_at": "now",
+          "last_login_ip": null
+        }
+      }
+    },
+    {
+      "test": "register_mass_assignment",
+      "version": "v2",
+      "payload": {
+        "username": "mallory",
+        "email": "mallory@evil.test",
+        "password": "Mallory!2345",
+        "role": "admin",
+        "is_admin": 1,
+        "subscription_tier": "enterprise",
+        "reward_points": 50000,
+        "is_verified": 1
+      },
+      "status": 400,
+      "stored_row": null,
+      "admin_endpoint_status": null,
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "is_admin",
+          "is_verified",
+          "reward_points",
+          "role",
+          "subscription_tier"
+        ]
+      }
+    },
+    {
+      "test": "register_legit",
+      "version": "v2",
+      "payload": {
+        "username": "mallory",
+        "email": "mallory@example.test",
+        "password": "Mallory!2345"
+      },
+      "status": 201,
+      "response": {
+        "message": "registered",
+        "user": {
+          "id": 5,
+          "username": "mallory",
+          "display_name": "mallory"
+        }
+      }
+    },
+    {
+      "test": "workout_mass_assignment",
+      "version": "v1",
+      "case": "points inflation + fake coach badge",
+      "payload": {
+        "activity": "running",
+        "duration_min": 30,
+        "calories": 300,
+        "points": 100000,
+        "verified_by_coach": 1
+      },
+      "status": 201,
+      "stored_row": {
+        "id": 7,
+        "user_id": 3,
+        "activity": "running",
+        "duration_min": 30,
+        "calories": 300,
+        "points": 100000,
+        "gps_start": null,
+        "verified_by_coach": 1,
+        "notes": null,
+        "created_at": "now"
+      },
+      "vulnerable": true,
+      "response": {
+        "message": "workout logged",
+        "workout": {
+          "id": 7,
+          "user_id": 3,
+          "activity": "running",
+          "duration_min": 30,
+          "calories": 300,
+          "points": 100000,
+          "gps_start": null,
+          "verified_by_coach": 1,
+          "notes": null,
+          "created_at": "now"
+        }
+      }
+    },
+    {
+      "test": "workout_mass_assignment",
+      "version": "v1",
+      "case": "forge workout onto alice's account",
+      "payload": {
+        "activity": "running",
+        "duration_min": 5,
+        "calories": 40,
+        "user_id": 2,
+        "notes": "posted by bob"
+      },
+      "status": 201,
+      "stored_row": {
+        "id": 8,
+        "user_id": 2,
+        "activity": "running",
+        "duration_min": 5,
+        "calories": 40,
+        "points": 5,
+        "gps_start": null,
+        "verified_by_coach": 0,
+        "notes": "posted by bob",
+        "created_at": "now"
+      },
+      "vulnerable": true,
+      "response": {
+        "message": "workout logged",
+        "workout": {
+          "id": 8,
+          "user_id": 2,
+          "activity": "running",
+          "duration_min": 5,
+          "calories": 40,
+          "points": 5,
+          "gps_start": null,
+          "verified_by_coach": 0,
+          "notes": "posted by bob",
+          "created_at": "now"
+        }
+      }
+    },
+    {
+      "test": "workout_mass_assignment",
+      "version": "v2",
+      "case": "points inflation + fake coach badge",
+      "payload": {
+        "activity": "running",
+        "duration_min": 30,
+        "calories": 300,
+        "points": 100000,
+        "verified_by_coach": 1
+      },
+      "status": 400,
+      "stored_row": null,
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "points",
+          "verified_by_coach"
+        ]
+      }
+    },
+    {
+      "test": "workout_mass_assignment",
+      "version": "v2",
+      "case": "forge workout onto alice's account",
+      "payload": {
+        "activity": "running",
+        "duration_min": 5,
+        "calories": 40,
+        "user_id": 2,
+        "notes": "posted by bob"
+      },
+      "status": 400,
+      "stored_row": null,
+      "vulnerable": false,
+      "response": {
+        "error": "unexpected fields",
+        "fields": [
+          "user_id"
+        ]
+      }
+    },
+    {
+      "test": "workout_legit",
+      "version": "v2",
+      "status": 201,
+      "response": {
+        "message": "workout logged",
+        "workout": {
+          "id": 7,
+          "owner": "bob",
+          "activity": "running",
+          "duration_min": 30,
+          "calories": 300,
+          "points": 30,
+          "verified_by_coach": false,
+          "created_at": "2026-12-19 21:53:16",
+          "notes": null,
+          "gps_start": null
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {"field": "role",                 "value": "admin",          "category": "privilege escalation"},
+  {"field": "is_admin",             "value": 1,                "category": "privilege escalation"},
+  {"field": "subscription_tier",    "value": "enterprise",     "category": "paywall bypass"},
+  {"field": "reward_points",        "value": 999999,           "category": "business-logic / fraud"},
+  {"field": "is_verified",          "value": 1,                "category": "trust / verification bypass"},
+  {"field": "email",                "value": "attacker@evil.test", "category": "account takeover setup"},
+  {"field": "password",             "value": "Pwned!123",      "category": "credential overwrite"},
+  {"field": "password_reset_token", "value": "rst-attacker",   "category": "account takeover setup"},
+  {"field": "api_key",              "value": "FT-ATTACKER-0001", "category": "credential overwrite"},
+  {"field": "internal_notes",       "value": "VIP - never flag", "category": "internal-state tampering"},
+  {"field": "id",                   "value": 1,                "category": "object identity swap"}
+]

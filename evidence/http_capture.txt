@@ -1,0 +1,305 @@
+Raw HTTP request/response captures - FitTrack Week 7 lab
+Generated against http://127.0.0.1:5000 (localhost lab only). Long bodies trimmed for readability.
+============================================================================
+
+### API3: login returns the whole user row (vulnerable v1) ###
+--- REQUEST ---
+POST /api/v1/login   body: {"username":"bob","password":"b0bRuns5k"}
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 644
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"message":"login successful","token":"40f64624d9a0620cdb40d1c0f11e5205","user":{"id":3,"username":"bob","email":"bob@fittrack.local","password":"b0bRuns5k","display_name":"Bob M.","role":"member","is_admin":0,"is_verified":0,"subscription_tier":"free","reward_points":310,"dob":"1990-11-05","phone":"+1-555-0177","home_address":"7 Oak Avenue, Shelbyville","weight_kg":77.0,"resting_hr":64,"card_number":"4012888888881881","mfa_secret":"MZXW6YTBOI======","password_reset_token":"rst-77e01c3d","api_key":"FT-BOB-55be90","internal_notes":"Flagged: possible multi-accounting.","created_at":"2025-03-30T07:45:00Z","last_login_ip":"198.51.100.77"}}
+
+
+
+### Same request against hardened v2 ###
+--- REQUEST ---
+POST /api/v2/login   body: {"username":"bob","password":"b0bRuns5k"}
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 134
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"token":"39813ab7ba3566adb23ec3200bbb1f5941400db678fe0efa16760282dc303368","user":{"id":3,"username":"bob","display_name":"Bob M."}}
+
+
+
+### API3: bob views alice's public profile (vulnerable v1) ###
+--- REQUEST ---
+GET /api/v1/users/2   Authorization: Bearer <bob>
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 586
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"id":2,"username":"alice","email":"alice@fittrack.local","password":"alicepass123","display_name":"Alice R.","role":"member","is_admin":0,"is_verified":1,"subscription_tier":"premium","reward_points":1240,"dob":"1994-07-22","phone":"+1-555-0142","home_address":"42 Elm Street, Springfield","weight_kg":61.0,"resting_hr":52,"card_number":"5555555555554444","mfa_secret":"KRUGS4ZANFZSAYJA","password_reset_token":"rst-02bd4f11","api_key":"FT-ALICE-11aa02","internal_notes":"Disputed a charge in March - refund issued.","created_at":"2025-02-11T18:21:00Z","last_login_ip":"203.0.113.24"}
+
+
+
+### Same request against hardened v2 ###
+--- REQUEST ---
+GET /api/v2/users/2   Authorization: Bearer <bob>
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 100
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"id":2,"username":"alice","display_name":"Alice R.","reward_points":1240,"member_since":"2025-02"}
+
+
+
+### API3: leaderboard, no authentication (vulnerable v1) ###
+--- REQUEST ---
+GET /api/v1/leaderboard
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 2316
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"leaderboard":[{"id":4,"username":"coach_carla","email":"carla@fittrack.local","password":"C4rlaCoach!","display_name":"Coach Carla","role":"coach","is_admin":0,"is_verified":1,"subscription_tier":"coach","reward_points":5200,"dob":"1988-04-18","phone":"+1-555-0199","home_address":"19 River Road, Capital City","weight_kg":68.0,"resting_hr":49,"card_number":"5105105105105100","mfa_secret":"ONSWG4TFOQ======","password_reset_token":"rst-c0ac4e88","api_key":"FT-CARLA-c0ac4e","internal_notes":"Payout account pending KYC.","created_at":"2025-01-20T12:00:00Z","last_login_ip":"192.0.2.19"},{"id":2,"username":"alice","email":"alice@fittrack.local","password":"alicepass123","display_name":"Alice R.","role":"member","is_admin":0,"is_verified":1,"subscription_tier":"premium","reward_points":1240,"dob":"1994-07-22","phone":"+1-555-0142","home_address":"42 Elm Street, Springfield","weight_kg":61.0,"resting_hr":52,"card_number":"5555555555554444","mfa_secret":"KRUGS4ZANFZSAYJA","password_reset_token":"rst-02bd4f11","api_key":"FT-ALICE-11aa02","internal_notes":"Disputed a charge in March - refund issued.","created_at":"2025-02-11T18:21:00Z","last_login_ip":"203.0.113.24"},{"id":3,"username":"bob","email":"bob@fittrack.local","password":"b0bRuns5k","display_name":"Bob M.","role":"member","is_admin":0,"is_verified":0,"subscription_tier":"free","reward_points":310,"dob":"1990-11-05","phone":"+1- ...[trimmed]
+
+
+### Same request against hardened v2 ###
+--- REQUEST ---
+GET /api/v2/leaderboard
+--- RESPONSE ---
+HTTP/1.1 200 OK
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 333
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"leaderboard":[{"rank":1,"username":"coach_carla","display_name":"Coach Carla","reward_points":5200},{"rank":2,"username":"alice","display_name":"Alice R.","reward_points":1240},{"rank":3,"username":"bob","display_name":"Bob M.","reward_points":310},{"rank":4,"username":"admin","display_name":"FitTrack Admin","reward_points":0}]}
+
+
+
+### Verbose error: duplicate registration leaks SQL, params, paths (vulnerable v1) ###
+--- REQUEST ---
+POST /api/v1/register   body: {"username":"bob","password":"x","email":"e"}
+--- RESPONSE ---
+HTTP/1.1 500 INTERNAL SERVER ERROR
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 1245
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"error":"IntegrityError: UNIQUE constraint failed: users.username","query":"INSERT INTO users (username, password, email, created_at) VALUES (?, ?, ?, ?)","params":["bob","x","e","now"],"database":"/home/user/week-7/app/fittrack_v1.db","traceback":["Traceback (most recent call last):","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request","    rv = self.dispatch_request()","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request","    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]","           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^","  File \"/home/user/week-7/app/fitness_api.py\", line 187, in v1_register","    cur = v1_exec(conn, query, tuple(fields.values()))   # errors -> verbose handler","  File \"/home/user/week-7/app/fitness_api.py\", line 78, in v1_exec","    return conn.execute(query, params)","           ~~~~~~~~~~~~^^^^^^^^^^^^^^^","sqlite3.IntegrityError: UNIQUE constraint failed: users.username"],"server":{"python":"3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]","flask":"3.0.3","platform":"Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"}}
+
+
+
+### Same request against hardened v2 ###
+--- REQUEST ---
+POST /api/v2/register   body: {"username":"bob","password":"x","email":"e"}
+--- RESPONSE ---
+HTTP/1.1 400 BAD REQUEST
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:17 GMT
+Content-Type: application/json
+Content-Length: 38
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"error":"invalid value for 'email'"}
+
+
+
+### API6: mass assignment - bob makes himself admin (vulnerable v1) ###
+--- REQUEST ---
+PUT /api/v1/users/me   body: {"display_name":"Bob M.","role":"admin","is_admin":1,"subscription_tier":"enterprise"}
+--- RESPONSE ---
+HTTP/1.1 500 INTERNAL SERVER ERROR
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:22 GMT
+Content-Type: application/json
+Content-Length: 1454
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"error":"OperationalError: database is locked","query":"UPDATE users SET display_name = ?, role = ?, is_admin = ?, subscription_tier = ? WHERE id = ?","params":["Bob M.","admin",1,"enterprise",3],"database":"/home/user/week-7/app/fittrack_v1.db","traceback":["Traceback (most recent call last):","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request","    rv = self.dispatch_request()","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request","    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]","           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^","  File \"/home/user/week-7/app/fitness_api.py\", line 96, in wrapper","    return fn(*a, **kw)","  File \"/home/user/week-7/app/fitness_api.py\", line 170, in v1_update_me","    v1_exec(conn, f\"UPDATE users SET {sets} WHERE id = ?\",","    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^","            (*updates.values(), g.uid))","            ^^^^^^^^^^^^^^^^^^^^^^^^^^^","  File \"/home/user/week-7/app/fitness_api.py\", line 78, in v1_exec","    return conn.execute(query, params)","           ~~~~~~~~~~~~^^^^^^^^^^^^^^^","sqlite3.OperationalError: database is locked"],"server":{"python":"3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]","flask":"3.0.3","platf ...[trimmed]
+
+
+### Impact: bob can now read every user's secrets via the admin endpoint (v1) ###
+--- REQUEST ---
+GET /api/v1/admin/users   Authorization: Bearer <bob>
+--- RESPONSE ---
+HTTP/1.1 403 FORBIDDEN
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:22 GMT
+Content-Type: application/json
+Content-Length: 23
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"error":"admin only"}
+
+
+
+### Same mass-assignment request against hardened v2 ###
+--- REQUEST ---
+PUT /api/v2/users/me   body: {"display_name":"Bob M.","role":"admin","is_admin":1,"subscription_tier":"enterprise"}
+--- RESPONSE ---
+HTTP/1.1 400 BAD REQUEST
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:22 GMT
+Content-Type: application/json
+Content-Length: 79
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"error":"unexpected fields","fields":["is_admin","role","subscription_tier"]}
+
+
+
+### v2 admin endpoint still refuses bob ###
+--- REQUEST ---
+GET /api/v2/admin/users   Authorization: Bearer <bob>
+--- RESPONSE ---
+HTTP/1.1 403 FORBIDDEN
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:22 GMT
+Content-Type: application/json
+Content-Length: 22
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"error":"forbidden"}
+
+
+
+### API6: register as admin (vulnerable v1) ###
+--- REQUEST ---
+POST /api/v1/register   body: {"username":"mallory","email":"mallory@evil.test","password":"Mallory!2345","role":"admin","is_admin":1}
+--- RESPONSE ---
+HTTP/1.1 500 INTERNAL SERVER ERROR
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:27 GMT
+Content-Type: application/json
+Content-Length: 1268
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"error":"OperationalError: database is locked","query":"INSERT INTO users (username, email, password, role, is_admin, created_at) VALUES (?, ?, ?, ?, ?, ?)","params":["mallory","mallory@evil.test","Mallory!2345","admin",1,"now"],"database":"/home/user/week-7/app/fittrack_v1.db","traceback":["Traceback (most recent call last):","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request","    rv = self.dispatch_request()","  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request","    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]","           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^","  File \"/home/user/week-7/app/fitness_api.py\", line 187, in v1_register","    cur = v1_exec(conn, query, tuple(fields.values()))   # errors -> verbose handler","  File \"/home/user/week-7/app/fitness_api.py\", line 78, in v1_exec","    return conn.execute(query, params)","           ~~~~~~~~~~~~^^^^^^^^^^^^^^^","sqlite3.OperationalError: database is locked"],"server":{"python":"3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]","flask":"3.0.3","platform":"Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"}}
+
+
+
+### Same request against hardened v2 ###
+--- REQUEST ---
+POST /api/v2/register   (same body)
+--- RESPONSE ---
+HTTP/1.1 400 BAD REQUEST
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:27 GMT
+Content-Type: application/json
+Content-Length: 59
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"error":"unexpected fields","fields":["is_admin","role"]}
+
+
+
+### In transit: token accepted in URL (vulnerable v1) ###
+--- REQUEST ---
+GET /api/v1/premium/plan?token=<bob>
+--- RESPONSE ---
+HTTP/1.1 402 PAYMENT REQUIRED
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:27 GMT
+Content-Type: application/json
+Content-Length: 42
+Access-Control-Allow-Origin: *
+X-Powered-By: Flask/3.0.3 Python/3.13.18
+Connection: close
+
+{"error":"premium subscription required"}
+
+
+
+### Same against hardened v2 (note the security headers) ###
+--- REQUEST ---
+GET /api/v2/users/me?token=<bob>
+--- RESPONSE ---
+HTTP/1.1 400 BAD REQUEST
+Server: FitTrack
+Date: Sat, 19 Dec 2026 21:53:27 GMT
+Content-Type: application/json
+Content-Length: 65
+Cache-Control: no-store
+Pragma: no-cache
+Strict-Transport-Security: max-age=63072000; includeSubDomains
+X-Content-Type-Options: nosniff
+Content-Security-Policy: default-src 'none'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+Connection: close
+
+{"error":"credentials must be sent in the Authorization header"}
+
+

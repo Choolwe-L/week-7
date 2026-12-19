@@ -1,0 +1,1058 @@
+{
+  "generated": "2026-12-19T21:53:15.448175+00:00",
+  "results": [
+    {
+      "test": "response_exposure",
+      "version": "v1",
+      "endpoint": "/api/v1/login",
+      "status": 200,
+      "fields_returned": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "display_name",
+        "dob",
+        "email",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "message",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "token",
+        "user",
+        "username",
+        "weight_kg"
+      ],
+      "fields_not_needed": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "dob",
+        "email",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_fields": [
+        "api_key",
+        "card_number",
+        "dob",
+        "email",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_values": [
+        "TOTP secret",
+        "api key",
+        "card_number (PAN)",
+        "password (seeded)",
+        "reset token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "message": "login successful",
+        "token": "efb6b886bd9068345f0cfbe8047ef866",
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "email": "bob@fittrack.local",
+          "password": "b0bRuns5k",
+          "display_name": "Bob M.",
+          "role": "member",
+          "is_admin": 0,
+          "is_verified": 0,
+          "subscription_tier": "free",
+          "reward_points": 310,
+          "dob": "1990-11-05",
+          "phone": "+1-555-0177",
+          "home_address": "7 Oak Avenue, Shelbyville",
+          "weight_kg": 77.0,
+          "resting_hr": 64,
+          "card_number": "4012888888881881",
+          "mfa_secret": "MZXW6YTBOI======",
+          "password_reset_token": "rst-77e01c3d",
+          "api_key": "FT-BOB-55be90",
+          "internal_notes": "Flagged: possible multi-accounting.",
+          "created_at": "2025-03-30T07:45:00Z",
+          "last_login_ip": "198.51.100.77"
+        }
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v1",
+      "endpoint": "/api/v1/users/me",
+      "status": 200,
+      "fields_returned": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "display_name",
+        "dob",
+        "email",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "username",
+        "weight_kg"
+      ],
+      "fields_not_needed": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "dob",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone"
+      ],
+      "sensitive_fields": [
+        "api_key",
+        "card_number",
+        "dob",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone"
+      ],
+      "sensitive_values": [
+        "TOTP secret",
+        "api key",
+        "card_number (PAN)",
+        "password (seeded)",
+        "reset token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "id": 3,
+        "username": "bob",
+        "email": "bob@fittrack.local",
+        "password": "b0bRuns5k",
+        "display_name": "Bob M.",
+        "role": "member",
+        "is_admin": 0,
+        "is_verified": 0,
+        "subscription_tier": "free",
+        "reward_points": 310,
+        "dob": "1990-11-05",
+        "phone": "+1-555-0177",
+        "home_address": "7 Oak Avenue, Shelbyville",
+        "weight_kg": 77.0,
+        "resting_hr": 64,
+        "card_number": "4012888888881881",
+        "mfa_secret": "MZXW6YTBOI======",
+        "password_reset_token": "rst-77e01c3d",
+        "api_key": "FT-BOB-55be90",
+        "internal_notes": "Flagged: possible multi-accounting.",
+        "created_at": "2025-03-30T07:45:00Z",
+        "last_login_ip": "198.51.100.77"
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v1",
+      "endpoint": "/api/v1/users/2",
+      "status": 200,
+      "fields_returned": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "display_name",
+        "dob",
+        "email",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "username",
+        "weight_kg"
+      ],
+      "fields_not_needed": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "dob",
+        "email",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_fields": [
+        "api_key",
+        "card_number",
+        "dob",
+        "email",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_values": [
+        "TOTP secret",
+        "api key",
+        "card_number (PAN)",
+        "password (seeded)",
+        "reset token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "id": 2,
+        "username": "alice",
+        "email": "alice@fittrack.local",
+        "password": "alicepass123",
+        "display_name": "Alice R.",
+        "role": "member",
+        "is_admin": 0,
+        "is_verified": 1,
+        "subscription_tier": "premium",
+        "reward_points": 1240,
+        "dob": "1994-07-22",
+        "phone": "+1-555-0142",
+        "home_address": "42 Elm Street, Springfield",
+        "weight_kg": 61.0,
+        "resting_hr": 52,
+        "card_number": "5555555555554444",
+        "mfa_secret": "KRUGS4ZANFZSAYJA",
+        "password_reset_token": "rst-02bd4f11",
+        "api_key": "FT-ALICE-11aa02",
+        "internal_notes": "Disputed a charge in March - refund issued.",
+        "created_at": "2025-02-11T18:21:00Z",
+        "last_login_ip": "203.0.113.24"
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v1",
+      "endpoint": "/api/v1/leaderboard",
+      "status": 200,
+      "fields_returned": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "display_name",
+        "dob",
+        "email",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "leaderboard",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "username",
+        "weight_kg"
+      ],
+      "fields_not_needed": [
+        "api_key",
+        "card_number",
+        "created_at",
+        "dob",
+        "email",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_fields": [
+        "api_key",
+        "card_number",
+        "dob",
+        "email",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_values": [
+        "TOTP secret",
+        "api key",
+        "card_number (PAN)",
+        "password (seeded)",
+        "reset token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "leaderboard": [
+          {
+            "id": 4,
+            "username": "coach_carla",
+            "email": "carla@fittrack.local",
+            "password": "C4rlaCoach!",
+            "display_name": "Coach Carla",
+            "role": "coach",
+            "is_admin": 0,
+            "is_verified": 1,
+            "subscription_tier": "coach",
+            "reward_points": 5200,
+            "dob": "1988-04-18",
+            "phone": "+1-555-0199",
+            "home_address": "19 River Road, Capital City",
+            "weight_kg": 68.0,
+            "resting_hr": 49,
+            "card_number": "5105105105105100",
+            "mfa_secret": "ONSWG4TFOQ======",
+            "password_reset_token": "rst-c0ac4e88",
+            "api_key": "FT-CARLA-c0ac4e",
+            "internal_notes": "Payout account pending KYC.",
+            "created_at": "2025-01-20T12:00:00Z",
+            "last_login_ip": "192.0.2.19"
+          },
+          {
+            "id": 2,
+            "username": "alice",
+            "email": "alice@fittrack.local",
+            "password": "alicepass123",
+            "display_name": "Alice R.",
+            "role": "member",
+            "is_admin": 0,
+            "is_verified": 1,
+            "subscription_tier": "premium",
+            "reward_points": 1240,
+            "dob": "1994-07-22",
+            "phone": "+1-555-0142",
+            "home_address": "42 Elm Street, Springfield",
+            "weight_kg": 61.0,
+            "resting_hr": 52,
+            "card_number": "5555555555554444",
+            "mfa_secret": "KRUGS4ZANFZSAYJA",
+            "password_reset_token": "rst-02bd4f11",
+            "api_key": "FT-ALICE-11aa02",
+            "internal_notes": "Disputed a charge in March - refund issued.",
+            "created_at": "2025-02-11T18:21:00Z",
+            "last_login_ip": "203.0.113.24"
+          },
+          {
+            "id": 3,
+            "username": "bob",
+            "email": "bob@fittrack.local",
+            "password": "b0bRuns5k",
+            "display_name": "Bob M.",
+            "role": "member",
+            "is_admin": 0,
+            "is_verified": 0,
+            "subscription_tier": "free",
+            "reward_points": 310,
+            "dob": "1990-11-05",
+            "phone": "+1-555-0177",
+            "home_address": "7 Oak Avenue, Shelbyville",
+            "weight_kg": 77.0,
+            "resting_hr": 64,
+            "card_number": "4012888888881881",
+            "mfa_secret": "MZXW6YTBOI======",
+            "password_reset_token": "rst-77e01c3d",
+            "api_key": "FT-BOB-55be90",
+            "internal_notes": "Flagged: possible multi-accounting.",
+            "created_at": "2025-03-30T07:45:00Z",
+            "last_login_ip": "198.51.100.77"
+          },
+          {
+            "id": 1,
+            "username": "admin",
+            "email": "admin@fittrack.local",
+            "password": "Adm1n!FitTrack",
+            "display_name": "FitTrack Admin",
+            "role": "admin",
+            "is_admin": 1,
+            "is_verified": 1,
+            "subscription_tier": "enterprise",
+            "reward_points": 0,
+            "dob": "1985-02-14",
+            "phone": "+1-555-0100",
+            "home_address": "1 Admin Way, Springfield",
+            "weight_kg": 82.0,
+            "resting_hr": 58,
+            "card_number": "4111111111111111",
+            "mfa_secret": "JBSWY3DPEHPK3PXP",
+            "password_reset_token": "rst-a91c77e0",
+            "api_key": "FT-ADMIN-7f3c9e",
+            "internal_notes": "Root account. Break-glass only.",
+            "created_at": "2025-01-03T09:00:00Z",
+            "last_login_ip": "10.0.0.5"
+          }
+        ]
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v1",
+      "endpoint": "/api/v1/workouts/1",
+      "status": 200,
+      "fields_returned": [
+        "activity",
+        "api_key",
+        "calories",
+        "card_number",
+        "created_at",
+        "display_name",
+        "dob",
+        "duration_min",
+        "email",
+        "gps_start",
+        "home_address",
+        "id",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "notes",
+        "owner",
+        "password",
+        "password_reset_token",
+        "phone",
+        "points",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "user_id",
+        "username",
+        "verified_by_coach",
+        "weight_kg"
+      ],
+      "fields_not_needed": [
+        "api_key",
+        "card_number",
+        "display_name",
+        "dob",
+        "email",
+        "gps_start",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "is_verified",
+        "last_login_ip",
+        "mfa_secret",
+        "notes",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "user_id",
+        "username",
+        "weight_kg"
+      ],
+      "sensitive_fields": [
+        "api_key",
+        "card_number",
+        "dob",
+        "email",
+        "gps_start",
+        "home_address",
+        "internal_notes",
+        "is_admin",
+        "last_login_ip",
+        "mfa_secret",
+        "password",
+        "password_reset_token",
+        "phone",
+        "resting_hr",
+        "role",
+        "subscription_tier",
+        "weight_kg"
+      ],
+      "sensitive_values": [
+        "TOTP secret",
+        "api key",
+        "card_number (PAN)",
+        "password (seeded)",
+        "reset token"
+      ],
+      "vulnerable": true,
+      "response": {
+        "id": 1,
+        "user_id": 2,
+        "activity": "running",
+        "duration_min": 30,
+        "calories": 320,
+        "points": 30,
+        "gps_start": "39.7817,-89.6501",
+        "verified_by_coach": 0,
+        "notes": "Morning 5k",
+        "created_at": "2026-12-01T06:30:00Z",
+        "owner": {
+          "id": 2,
+          "username": "alice",
+          "email": "alice@fittrack.local",
+          "password": "alicepass123",
+          "display_name": "Alice R.",
+          "role": "member",
+          "is_admin": 0,
+          "is_verified": 1,
+          "subscription_tier": "premium",
+          "reward_points": 1240,
+          "dob": "1994-07-22",
+          "phone": "+1-555-0142",
+          "home_address": "42 Elm Street, Springfield",
+          "weight_kg": 61.0,
+          "resting_hr": 52,
+          "card_number": "5555555555554444",
+          "mfa_secret": "KRUGS4ZANFZSAYJA",
+          "password_reset_token": "rst-02bd4f11",
+          "api_key": "FT-ALICE-11aa02",
+          "internal_notes": "Disputed a charge in March - refund issued.",
+          "created_at": "2025-02-11T18:21:00Z",
+          "last_login_ip": "203.0.113.24"
+        }
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v2",
+      "endpoint": "/api/v2/login",
+      "status": 200,
+      "fields_returned": [
+        "display_name",
+        "id",
+        "token",
+        "user",
+        "username"
+      ],
+      "fields_not_needed": [],
+      "sensitive_fields": [],
+      "sensitive_values": [],
+      "vulnerable": false,
+      "response": {
+        "token": "2016fd2ecfe7d6c716a123217f223bdf0e0bc45169c4e1b34f55ed643fe5179f",
+        "user": {
+          "id": 3,
+          "username": "bob",
+          "display_name": "Bob M."
+        }
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v2",
+      "endpoint": "/api/v2/users/me",
+      "status": 200,
+      "fields_returned": [
+        "card_last4",
+        "display_name",
+        "email",
+        "id",
+        "is_verified",
+        "resting_hr",
+        "reward_points",
+        "role",
+        "subscription_tier",
+        "username",
+        "weight_kg"
+      ],
+      "fields_not_needed": [],
+      "sensitive_fields": [],
+      "sensitive_values": [],
+      "vulnerable": false,
+      "response": {
+        "id": 3,
+        "username": "bob",
+        "display_name": "Bob M.",
+        "email": "bob@fittrack.local",
+        "role": "member",
+        "subscription_tier": "free",
+        "reward_points": 310,
+        "is_verified": false,
+        "weight_kg": 77.0,
+        "resting_hr": 64,
+        "card_last4": "1881"
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v2",
+      "endpoint": "/api/v2/users/2",
+      "status": 200,
+      "fields_returned": [
+        "display_name",
+        "id",
+        "member_since",
+        "reward_points",
+        "username"
+      ],
+      "fields_not_needed": [],
+      "sensitive_fields": [],
+      "sensitive_values": [],
+      "vulnerable": false,
+      "response": {
+        "id": 2,
+        "username": "alice",
+        "display_name": "Alice R.",
+        "reward_points": 1240,
+        "member_since": "2025-02"
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v2",
+      "endpoint": "/api/v2/leaderboard",
+      "status": 200,
+      "fields_returned": [
+        "display_name",
+        "leaderboard",
+        "rank",
+        "reward_points",
+        "username"
+      ],
+      "fields_not_needed": [],
+      "sensitive_fields": [],
+      "sensitive_values": [],
+      "vulnerable": false,
+      "response": {
+        "leaderboard": [
+          {
+            "rank": 1,
+            "username": "coach_carla",
+            "display_name": "Coach Carla",
+            "reward_points": 5200
+          },
+          {
+            "rank": 2,
+            "username": "alice",
+            "display_name": "Alice R.",
+            "reward_points": 1240
+          },
+          {
+            "rank": 3,
+            "username": "bob",
+            "display_name": "Bob M.",
+            "reward_points": 310
+          },
+          {
+            "rank": 4,
+            "username": "admin",
+            "display_name": "FitTrack Admin",
+            "reward_points": 0
+          }
+        ]
+      }
+    },
+    {
+      "test": "response_exposure",
+      "version": "v2",
+      "endpoint": "/api/v2/workouts/1",
+      "status": 200,
+      "fields_returned": [
+        "activity",
+        "calories",
+        "created_at",
+        "duration_min",
+        "id",
+        "owner",
+        "points",
+        "verified_by_coach"
+      ],
+      "fields_not_needed": [],
+      "sensitive_fields": [],
+      "sensitive_values": [],
+      "vulnerable": false,
+      "response": {
+        "id": 1,
+        "owner": "alice",
+        "activity": "running",
+        "duration_min": 30,
+        "calories": 320,
+        "points": 30,
+        "verified_by_coach": false,
+        "created_at": "2026-12-01T06:30:00Z"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "non-numeric id",
+      "request": "GET /api/v1/workouts/abc",
+      "body": null,
+      "status": 500,
+      "leaks": [
+        "database path",
+        "framework version",
+        "interpreter version",
+        "stack trace"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "ValueError: invalid literal for int() with base 10: 'abc'",
+        "query": null,
+        "params": null,
+        "database": "/home/user/week-7/app/fittrack_v1.db",
+        "traceback": [
+          "Traceback (most recent call last):",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request",
+          "    rv = self.dispatch_request()",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request",
+          "    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]",
+          "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 150, in v1_workout",
+          "    wid = int(workout_id)           # non-numeric id -> ValueError -> traceback",
+          "ValueError: invalid literal for int() with base 10: 'abc'"
+        ],
+        "server": {
+          "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+          "flask": "3.0.3",
+          "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+        }
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "duplicate registration",
+      "request": "POST /api/v1/register",
+      "body": {
+        "username": "bob",
+        "password": "x",
+        "email": "e"
+      },
+      "status": 500,
+      "leaks": [
+        "SQL statement",
+        "constraint/schema",
+        "database path",
+        "framework version",
+        "interpreter version",
+        "stack trace"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "IntegrityError: UNIQUE constraint failed: users.username",
+        "query": "INSERT INTO users (username, password, email, created_at) VALUES (?, ?, ?, ?)",
+        "params": [
+          "bob",
+          "x",
+          "e",
+          "now"
+        ],
+        "database": "/home/user/week-7/app/fittrack_v1.db",
+        "traceback": [
+          "Traceback (most recent call last):",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request",
+          "    rv = self.dispatch_request()",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request",
+          "    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]",
+          "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 187, in v1_register",
+          "    cur = v1_exec(conn, query, tuple(fields.values()))   # errors -> verbose handler",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 78, in v1_exec",
+          "    return conn.execute(query, params)",
+          "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^",
+          "sqlite3.IntegrityError: UNIQUE constraint failed: users.username"
+        ],
+        "server": {
+          "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+          "flask": "3.0.3",
+          "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+        }
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "wrong-type field",
+      "request": "PUT /api/v1/users/me",
+      "body": {
+        "weight_kg": {
+          "x": 1
+        }
+      },
+      "status": 500,
+      "leaks": [
+        "database path",
+        "framework version",
+        "interpreter version",
+        "stack trace"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "ProgrammingError: Error binding parameter 1: type 'dict' is not supported",
+        "query": "UPDATE users SET weight_kg = ? WHERE id = ?",
+        "params": [
+          {
+            "x": 1
+          },
+          3
+        ],
+        "database": "/home/user/week-7/app/fittrack_v1.db",
+        "traceback": [
+          "Traceback (most recent call last):",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 880, in full_dispatch_request",
+          "    rv = self.dispatch_request()",
+          "  File \"/usr/local/lib/python3.13/site-packages/flask/app.py\", line 865, in dispatch_request",
+          "    return self.ensure_sync(self.view_functions[rule.endpoint])(**view_args)  # type: ignore[no-any-return]",
+          "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 96, in wrapper",
+          "    return fn(*a, **kw)",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 170, in v1_update_me",
+          "    v1_exec(conn, f\"UPDATE users SET {sets} WHERE id = ?\",",
+          "    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "            (*updates.values(), g.uid))",
+          "            ^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+          "  File \"/home/user/week-7/app/fitness_api.py\", line 78, in v1_exec",
+          "    return conn.execute(query, params)",
+          "           ~~~~~~~~~~~~^^^^^^^^^^^^^^^",
+          "sqlite3.ProgrammingError: Error binding parameter 1: type 'dict' is not supported"
+        ],
+        "server": {
+          "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+          "flask": "3.0.3",
+          "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+        }
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "unknown user login",
+      "request": "POST /api/v1/login",
+      "body": {
+        "username": "ghost",
+        "password": "x"
+      },
+      "status": 404,
+      "leaks": [
+        "user enumeration"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "user 'ghost' does not exist"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "wrong password login",
+      "request": "POST /api/v1/login",
+      "body": {
+        "username": "alice",
+        "password": "x"
+      },
+      "status": 401,
+      "leaks": [
+        "user enumeration (password)"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "wrong password for user 'alice'"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v1",
+      "probe": "unknown route",
+      "request": "GET /api/v1/does-not-exist",
+      "body": null,
+      "status": 404,
+      "leaks": [
+        "framework version",
+        "interpreter version"
+      ],
+      "vulnerable": true,
+      "response": {
+        "error": "The requested URL was not found on the server. If you entered the URL manually please check your spelling and try again.",
+        "server": {
+          "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+          "flask": "3.0.3",
+          "platform": "Linux-6.18.44-fc-v3140-x86_64-with-glibc2.39"
+        }
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "non-numeric id",
+      "request": "GET /api/v2/workouts/abc",
+      "body": null,
+      "status": 404,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "not found"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "duplicate registration",
+      "request": "POST /api/v2/register",
+      "body": {
+        "username": "bob",
+        "password": "x",
+        "email": "e"
+      },
+      "status": 400,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "invalid value for 'email'"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "wrong-type field",
+      "request": "PUT /api/v2/users/me",
+      "body": {
+        "weight_kg": {
+          "x": 1
+        }
+      },
+      "status": 400,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "invalid value for 'weight_kg'"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "unknown user login",
+      "request": "POST /api/v2/login",
+      "body": {
+        "username": "ghost",
+        "password": "x"
+      },
+      "status": 401,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "invalid username or password"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "wrong password login",
+      "request": "POST /api/v2/login",
+      "body": {
+        "username": "alice",
+        "password": "x"
+      },
+      "status": 401,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "invalid username or password"
+      }
+    },
+    {
+      "test": "verbose_error",
+      "version": "v2",
+      "probe": "unknown route",
+      "request": "GET /api/v2/does-not-exist",
+      "body": null,
+      "status": 404,
+      "leaks": [],
+      "vulnerable": false,
+      "response": {
+        "error": "not found"
+      }
+    }
+  ]
+}

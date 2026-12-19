@@ -1,0 +1,77 @@
+{
+  "generated": "2026-12-19T21:53:16.683625+00:00",
+  "results": [
+    {
+      "test": "at_rest",
+      "version": "v1",
+      "database": "/home/user/week-7/app/fittrack_v1.db",
+      "plaintext_fields": {
+        "password": "credential",
+        "mfa_secret": "credential",
+        "password_reset_token": "credential",
+        "api_key": "credential",
+        "card_number": "payment (PCI)",
+        "email": "PII",
+        "dob": "PII",
+        "phone": "PII",
+        "home_address": "PII",
+        "weight_kg / resting_hr": "health data (PHI)"
+      },
+      "password_column": "password",
+      "password_hashed": false,
+      "password_sample": "b0bRuns5k",
+      "vulnerable": true
+    },
+    {
+      "test": "at_rest",
+      "version": "v2",
+      "database": "/home/user/week-7/app/fittrack_v2.db",
+      "plaintext_fields": {},
+      "password_column": "password_hash",
+      "password_hashed": true,
+      "password_sample": "scrypt:32768:8:1$S82vuOEi7yO",
+      "vulnerable": false
+    },
+    {
+      "test": "scheme",
+      "scheme": "http",
+      "vulnerable": true
+    },
+    {
+      "test": "in_transit",
+      "version": "v1",
+      "headers": {
+        "Strict-Transport-Security": null,
+        "Cache-Control": null,
+        "X-Content-Type-Options": null,
+        "Access-Control-Allow-Origin": "*",
+        "X-Powered-By": "Flask/3.0.3 Python/3.13.18",
+        "Server": "FitTrack"
+      },
+      "failed_checks": [
+        "HSTS (Strict-Transport-Security: None)",
+        "no caching of personal data (Cache-Control: None)",
+        "nosniff (X-Content-Type-Options: None)",
+        "no CORS wildcard (Access-Control-Allow-Origin: *)",
+        "no framework version banner (X-Powered-By: Flask/3.0.3 Python/3.13.18)"
+      ],
+      "token_in_query_accepted": true,
+      "vulnerable": true
+    },
+    {
+      "test": "in_transit",
+      "version": "v2",
+      "headers": {
+        "Strict-Transport-Security": "max-age=63072000; includeSubDomains",
+        "Cache-Control": "no-store",
+        "X-Content-Type-Options": "nosniff",
+        "Access-Control-Allow-Origin": null,
+        "X-Powered-By": null,
+        "Server": "FitTrack"
+      },
+      "failed_checks": [],
+      "token_in_query_accepted": false,
+      "vulnerable": false
+    }
+  ]
+}
